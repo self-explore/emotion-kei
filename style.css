@@ -126,6 +126,23 @@ body{
 .mini .mi{width:24px;height:24px;border-radius:8px;color:#fff;display:flex;align-items:center;justify-content:center;flex:none}
 .mini .mi svg{width:14px;height:14px}
 .mini .d{font-size:11px;color:var(--ink2);margin-top:6px}
+/* 幸运色 / 幸运数字 */
+.lucky-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:18px}
+.lucky-card{
+  border:1px solid var(--border);border-radius:16px;padding:13px 14px;
+  background:color-mix(in srgb,var(--main) 5%,#fff);
+}
+.lucky-t{font-size:11px;font-weight:800;letter-spacing:.08em;color:var(--ink2);margin-bottom:10px}
+.lucky-color-val{display:flex;align-items:center;gap:9px}
+.lucky-card .swatch{
+  width:28px;height:28px;border-radius:9px;flex:none;
+  box-shadow:0 4px 10px color-mix(in srgb,var(--main) 35%,transparent);
+  border:1px solid rgba(0,0,0,.06);
+}
+.lucky-cn{font-size:16px;font-weight:900;color:var(--main)}
+.lucky-hex{font-size:11px;color:var(--ink2);margin-top:8px;letter-spacing:.06em;font-family:ui-monospace,Menlo,Consolas,monospace}
+.lucky-num{font-size:34px;font-weight:900;line-height:1;color:var(--main);letter-spacing:-.03em}
+.lucky-note{font-size:11px;color:var(--ink2);margin-top:6px}
 /* 通用分区 */
 .sec{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:22px 18px;margin-bottom:18px}
 .sec-title{font-size:16px;font-weight:900;color:var(--ink);margin:0 0 4px;display:flex;align-items:center;gap:8px}

@@ -174,6 +174,8 @@ function renderResult(){
   backBtn.onclick = ()=>{ cur = QUESTIONS.length-1; renderQuiz(); };
   const {rows, master, assistant, deficient} = DEMO_KEY ? demoResult(DEMO_KEY) : computeResult(answers);
   applyTheme(master.key);
+  const th = THEME[master.key];
+  const lucky = LUCKY[master.key];
 
   // 横向排名条（按分数降序，用各系固有辨识色）
   const rankHtml = rows.map(r=>`<div class="rk">
@@ -188,7 +190,6 @@ function renderResult(){
   const ang = i => (-90 + i*30)*Math.PI/180;
   const ptOf = (i, ratio) => [CX + R*ratio*Math.cos(ang(i)), CY + R*ratio*Math.sin(ang(i))];
   const fmt = p => p.map(v=>v.toFixed(1)).join(',');
-  const th = THEME[master.key];
   let radar='';
   [0.25,0.5,0.75,1].forEach(k=>{
     const poly = Array.from({length:N},(_,i)=>fmt(ptOf(i,k))).join(' ');
@@ -243,6 +244,22 @@ function renderResult(){
           <div class="t">匮乏人格</div>
           <div class="v"><span class="mi" style="background:${deficient.color}">${ico(deficient.icon)}</span>${deficient.name}</div>
           <div class="d">本次得分最低的一系</div>
+        </div>
+      </div>
+
+      <div class="lucky-row">
+        <div class="lucky-card">
+          <div class="lucky-t">幸运色</div>
+          <div class="lucky-color-val">
+            <span class="swatch" style="background:${th.main}"></span>
+            <span class="lucky-cn">${lucky.colorName}</span>
+          </div>
+          <div class="lucky-hex">${th.main}</div>
+        </div>
+        <div class="lucky-card">
+          <div class="lucky-t">幸运数字</div>
+          <div class="lucky-num">${lucky.num}</div>
+          <div class="lucky-note">${lucky.note}</div>
         </div>
       </div>
 

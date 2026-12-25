@@ -226,4 +226,19 @@ const THEME = {
   yilai:    { main:'#C46A42', bg:'#FDF1EC', g1:'#F4DBCC', g2:'#FDF1EC', chip:'#F7E4D9', border:'#EBC8B6', soft:'#DFA182' },
   qingfu:   { main:'#C05C7E', bg:'#FDF0F4', g1:'#F3D6E1', g2:'#FDF0F4', chip:'#F7E0E8', border:'#EAC0CE', soft:'#DB9AB0' }
 };
+// ---------- 十二系幸运数字与幸运色名（幸运色值直接取 THEME[key].main，与结果页一致） ----------
+const LUCKY = {
+  zhongli:  { num: 9, colorName: '赤陶红', note: '分量最重，长久之数' },
+  fuli:     { num: 2, colorName: '晴空蓝', note: '一松一紧，留出自在' },
+  dianbo:   { num: 7, colorName: '电光金', note: '灵光一闪的同频频率' },
+  shenhai:  { num: 6, colorName: '深海蓝', note: '沉静包容，深而不露' },
+  yueguang: { num: 1, colorName: '月光银蓝', note: '清冷独立，自有微光' },
+  dilei:    { num: 4, colorName: '琥珀橙', note: '边界分明，鲜明直接' },
+  yujiao:   { num: 5, colorName: '郁金紫', note: '细腻柔软，层层叠叠' },
+  aochen:   { num: 8, colorName: '可可棕', note: '沉静自持，内里有分量' },
+  qingxing: { num: 0, colorName: '清醒绿', note: '留白观望，清醒克制' },
+  shouhu:   { num: 3, colorName: '森守绿', note: '稳稳托住，安静守候' },
+  yilai:    { num: 6, colorName: '暖橘', note: '靠近与托付，念想相连' },
+  qingfu:   { num: 5, colorName: '樱粉', note: '随性起落，轻松写意' }
+};
 const TYPE_MAP = {}; TYPES.forEach(t=>TYPE_MAP[t.key]=t);
