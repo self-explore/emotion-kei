@@ -177,12 +177,11 @@ function renderResult(){
   const th = THEME[master.key];
   const lucky = LUCKY[master.key];
 
-  // 横向排名条（按分数降序，用各系固有辨识色）
+  // 十二维竖向柱状榜（两排 × 六个，按分数降序，用各系固有辨识色）
   const rankHtml = rows.map(r=>`<div class="rk">
-    <span class="rk-ico" style="background:${r.color}">${ico(r.icon)}</span>
-    <span class="rk-name">${r.name.replace('系','')}</span>
-    <span class="rk-track"><span class="rk-fill" style="width:${r.score}%;background:${r.color}"></span></span>
-    <span class="rk-score">${r.score}</span>
+    <div class="rk-score" style="color:${r.score?r.color:'var(--ink2)'}">${r.score}</div>
+    <div class="rk-bar"><i style="height:${r.score}%;background:${r.color}"></i></div>
+    <div class="rk-name"><span class="rk-ico" style="background:${r.color}">${ico(r.icon)}</span>${r.name.replace('系','')}</div>
   </div>`).join('');
 
   // 雷达图（12 轴，固定 TYPES 顺序，主色填充）
