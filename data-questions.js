@@ -1,105 +1,151 @@
 // ============================================================
-//  十二系情感主人格 · 数据层（二）：27 道题（与参考站一致）
-//  1~16 选项题：每个选项命中一系，选中 +3；17~27 量表题：1~5 分
+//  十二系情感主人格 · 题库：24 道生活场景四选一
+//  每个选项对应一个系，选中即给该系 +1；结果按「选中数 / 出现数」归一到百分制
+//  文案口语化、去问卷腔；十二系分类与结果内容不变
 // ============================================================
 const QUESTIONS = [
-  // ---- 1~16 选项题 ----
-  {q:"带伴侣见自己的朋友，你更期待什么？",opts:[
-    {text:"大家聊得来",type:"dianbo"},
-    {text:"看到伴侣的优点",type:"qingfu"}
+  {q:"对象一整天没回消息，脑子里先冒出来的是啥？",opts:[
+    {text:"估计在忙吧，晚点就回了",type:"fuli"},
+    {text:"是不是我哪句话说岔了……",type:"yujiao"},
+    {text:"哼，那我也不理Ta",type:"aochen"},
+    {text:"没事，各自待着也挺好",type:"yueguang"}
   ]},
-  {q:"和朋友聊到一件看法差很远的事，你更喜欢哪种结果？",opts:[
-    {text:"发现自己想法不足",type:"shenhai"},
-    {text:"发现朋友想法的漏洞",type:"qingxing"}
+  {q:"刚在一起没多久，最希望对方记住的一件小事是？",opts:[
+    {text:"我随口提过爱吃啥、不爱吃啥",type:"zhongli"},
+    {text:"我嘴硬说没事，其实想被哄一下",type:"aochen"},
+    {text:"我说过不高兴时别追着问",type:"dilei"},
+    {text:"我发过的那个沙雕表情包",type:"dianbo"}
   ]},
-  {q:"一群刚认识的人坐在一起，谁更容易让你心动？",opts:[
-    {text:"那个照顾大家谈话的调停者",type:"shouhu"},
-    {text:"那个讲话非常搞笑的带领者",type:"qingfu"}
+  {q:"一桌人吃饭，你更想挨着谁坐？",opts:[
+    {text:"那个一直给别人添菜、张罗的人",type:"shouhu"},
+    {text:"那个净讲段子、把场子炒热的人",type:"qingfu"},
+    {text:"跟我一样不太说话、安安静静那位",type:"shenhai"},
+    {text:"能跟我扯些奇奇怪怪想法的人",type:"dianbo"}
   ]},
-  {q:"在你谈了很久恋爱后，哪一刻更容易让你再次心动？",opts:[
-    {text:"对方做了以前不敢做的事",type:"qingfu"},
-    {text:"对方还记着我曾经说过的话",type:"dilei"}
+  {q:"吵完架回到房间，你多半会？",opts:[
+    {text:"翻来覆去想自己刚那句最冲的话",type:"yujiao"},
+    {text:"嘴上硬撑着，心里等Ta先来哄",type:"aochen"},
+    {text:"冷静下捋捋，到底谁说的在理",type:"qingxing"},
+    {text:"闷着不吭声，但一晚上没睡着",type:"shenhai"}
   ]},
-  {q:"聊哪个话题时，更容易让你忘了时间？",opts:[
-    {text:"小时候的点点滴滴",type:"shenhai"},
-    {text:"未来的我会怎样",type:"qingxing"}
+  {q:"对方说「我想自己待会儿」，你第一反应是？",opts:[
+    {text:"行，各自歇着，不用跟我解释",type:"fuli"},
+    {text:"是不是我哪儿惹Ta烦了……",type:"yujiao"},
+    {text:"好，不打扰，需要了喊我",type:"yueguang"},
+    {text:"到底怎么了？能说明白点吗",type:"dilei"}
   ]},
-  {q:"和伴侣在厨房一忙就拌嘴，你想先试哪种办法？",opts:[
-    {text:"轮流做，一次一个人",type:"fuli"},
-    {text:"分好工，一起做",type:"shouhu"}
+  {q:"周末俩人都没事，你最想怎么过？",opts:[
+    {text:"窝一块儿，各刷各的也不别扭",type:"fuli"},
+    {text:"随便挑个没去过的地方瞎逛",type:"qingfu"},
+    {text:"一起买菜做饭，慢慢吃顿好的",type:"zhongli"},
+    {text:"各忙各的，晚上凑一块聊两句",type:"yueguang"}
   ]},
-  {q:"如果只能选一样，你会选以下哪个？",opts:[
-    {text:"永远理解我的朋友",type:"yujiao"},
-    {text:"陪我走下去的伴侣",type:"zhongli"}
+  {q:"朋友问「Ta哪点最让你上头」，你脱口而出？",opts:[
+    {text:"跟Ta待着特别松快",type:"fuli"},
+    {text:"Ta老能把平常日子过得挺有意思",type:"qingfu"},
+    {text:"Ta答应过的事，一次没落空",type:"zhongli"},
+    {text:"Ta能看出我嘴上没说的心事",type:"yujiao"}
   ]},
-  {q:"你通常从哪件事发现自己喜欢上了一个人？",opts:[
-    {text:"开始期待Ta的消息",type:"yilai"},
-    {text:"只想带Ta去老地方",type:"shenhai"},
-    {text:"在意Ta跟别人的关系",type:"aochen"},
-    {text:"Ta能看出我的心事",type:"yujiao"}
+  {q:"回过神发现自己喜欢上一个人，多半是因为？",opts:[
+    {text:"老忍不住点开看Ta回没回",type:"yilai"},
+    {text:"跟Ta扯东扯西，怎么都不冷场",type:"dianbo"},
+    {text:"我一有别扭，Ta总刚好出现",type:"shouhu"},
+    {text:"Ta身上有股安安静静的劲儿",type:"shenhai"}
   ]},
-  {q:"第一次单独约喜欢的人，你更想怎么过？",opts:[
-    {text:"找个地方长聊",type:"yilai"},
-    {text:"并肩看场电影",type:"shenhai"},
-    {text:"沿街走走",type:"fuli"},
-    {text:"试一件新鲜事",type:"qingfu"}
+  {q:"闹了别扭，你更可能先干哪件事？",opts:[
+    {text:"装作没事，但就是不主动",type:"aochen"},
+    {text:"把话摊开，别搁心里憋着",type:"dilei"},
+    {text:"先退一步，想想是不是自己急了",type:"qingxing"},
+    {text:"不说话，默默给Ta点杯爱喝的",type:"shouhu"}
   ]},
-  {q:"听见伴侣跟别人夸你，你最想听见对方说哪句话？",opts:[
-    {text:"Ta真的非常有趣",type:"dianbo"},
-    {text:"Ta是我最爱的人",type:"yilai"},
-    {text:"Ta特别有主见",type:"qingxing"},
-    {text:"Ta对我非常体贴",type:"yueguang"}
+  {q:"难得一个人待着，你最可能？",opts:[
+    {text:"找点没玩过的新鲜东西试试",type:"qingfu"},
+    {text:"翻翻旧照片、旧消息，发会儿呆",type:"shenhai"},
+    {text:"把拖了好久的小事一件件收拾掉",type:"zhongli"},
+    {text:"找人唠会儿，不太想一个人",type:"yilai"}
   ]},
-  {q:"和多年没见的朋友重逢，你最想先聊什么？",opts:[
-    {text:"现在怎么过",type:"qingxing"},
-    {text:"当年最好笑的事",type:"qingfu"},
-    {text:"那时没敢说的话",type:"shenhai"},
-    {text:"以后想做什么",type:"zhongli"}
+  {q:"对方突然对你特别殷勤，你心里会？",opts:[
+    {text:"有点慌，琢磨着得赶紧还回去",type:"yujiao"},
+    {text:"挺好呀，照单全收",type:"fuli"},
+    {text:"先看看这劲儿能维持几天",type:"qingxing"},
+    {text:"反倒不自在，别太腻歪",type:"aochen"}
   ]},
-  {q:"你觉得自己更像哪种动物？",opts:[
-    {text:"乌鸦",type:"qingxing"},
-    {text:"狗",type:"shouhu"},
-    {text:"海豚",type:"dianbo"},
-    {text:"猫",type:"aochen"}
+  {q:"聊到「以后」，脑子里浮现的画面更像？",opts:[
+    {text:"还是这个人，日子慢慢往下过",type:"zhongli"},
+    {text:"换个城市、换种活法，想想就带劲",type:"qingfu"},
+    {text:"各自都有奔头，谁也别拖着谁",type:"fuli"},
+    {text:"没敢想太远，走一步看一步吧",type:"shenhai"}
   ]},
-  {q:"恋爱中，伴侣的品质只能保留一个，你会留哪个？",opts:[
-    {text:"勇于担当",type:"shouhu"},
-    {text:"善于沟通",type:"dianbo"},
-    {text:"尊重边界",type:"qingxing"},
-    {text:"活力四射",type:"qingfu"}
+  {q:"有人吐槽你对象「挺难伺候」，你会？",opts:[
+    {text:"立马替Ta辩两句",type:"shouhu"},
+    {text:"嘿嘿，那说明我眼光好",type:"qingfu"},
+    {text:"懒得解释，懂的人不用多说",type:"yueguang"},
+    {text:"不爱听这话，当场怼回去",type:"dilei"}
   ]},
-  {q:"恋爱中，自己的品质只能保留一个，你会留哪个？",opts:[
-    {text:"敢说心里话并善于沟通",type:"dianbo"},
-    {text:"有自己的主见",type:"qingxing"},
-    {text:"会体贴的照顾人",type:"shouhu"},
-    {text:"永不因为感情内耗",type:"fuli"}
+  {q:"对方把你交代的一件小事忘了，你通常？",opts:[
+    {text:"提一句就过了，不至于",type:"fuli"},
+    {text:"嘴上说没事，回头自己记一笔",type:"aochen"},
+    {text:"得讲清楚，这事儿我还挺在意的",type:"dilei"},
+    {text:"有点闷，但怕给Ta添压力没提",type:"yujiao"}
   ]},
-  {q:"你期望的人生更接近哪一种？",opts:[
-    {text:"和所有爱的人都能在一起",type:"yilai"},
-    {text:"隔几年就能换个地方生活",type:"qingfu"},
-    {text:"一件喜欢的事能做很多年",type:"zhongli"},
-    {text:"日子简单，有很多时间归自己",type:"shenhai"}
+  {q:"一段关系里，哪个瞬间让你觉得「对了」？",opts:[
+    {text:"各忙完，晚上凑一块随便唠两句",type:"fuli"},
+    {text:"把不痛快摊开说透，反倒更近了",type:"dilei"},
+    {text:"Ta啥也没问，却把我爱吃的备好了",type:"shouhu"},
+    {text:"我蹦出个怪念头，Ta一下就接住了",type:"dianbo"}
   ]},
-  {q:"要是你穿越并遇见小时候的自己，你最想说什么？",opts:[
-    {text:"喜欢的事，长大了也可以做",type:"zhongli"},
-    {text:"遇到难事不要放弃",type:"shouhu"},
-    {text:"一定要去买某某股票",type:"qingxing"},
-    {text:"只是轻轻拍拍肩膀，什么也不说",type:"shenhai"}
+  {q:"朋友当面说你对象的不是，你多半？",opts:[
+    {text:"先听着，再替Ta说两句好话",type:"shouhu"},
+    {text:"也看，说得在理我不护短",type:"qingxing"},
+    {text:"不爱听，直接把话头岔开",type:"aochen"},
+    {text:"听听就罢，不往心里搁",type:"yueguang"}
   ]},
-  // ---- 17~27 量表题 ----
-  {q:"我会把特意为喜欢的人做的事说成是顺手做的。",scale:["很不符合","不太符合","说不准","比较符合","很符合"],type:"aochen"},
-  {q:"我能接受恋人遇到某些事时，第一个想找的是朋友。",scale:["很不符合","不太符合","说不准","比较符合","很符合"],type:"yueguang"},
-  {q:"朋友说有空陪我，我还是会担心对方在勉强自己。",scale:["很不符合","不太符合","说不准","比较符合","很符合"],type:"yujiao"},
-  {q:"吵完架，我容易反复想起自己说的那句嘴硬的话。",scale:["很不符合","不太符合","说不准","比较符合","很符合"],type:"aochen"},
-  {q:"相比于解决问题，我更希望别人能关心我情感的安放。",scale:["很不符合","不太符合","一般","比较符合","很符合"],type:"yujiao"},
-  {q:"羡慕朋友的时候，我也能当面说出来。",scale:["很不符合","不太符合","一般","比较符合","很符合"],type:"dianbo"},
-  {q:"想和一个人认真交往时，我会留意对方有没有做到说好的小事。",scale:["很不符合","不太符合","一般","比较符合","很符合"],type:"dilei"},
-  {q:"和一个喜欢的人一直偶尔见面，我也觉得这样的相处挺好。",scale:["很不符合","不太符合","一般","比较符合","很符合"],type:"fuli"},
-  {q:"我喜欢在人多的地方找个角落做自己的事。",scale:["很不符合","不太符合","一般","比较符合","很符合"],type:"shenhai"},
-  {q:"我喜欢拆开坏掉的小东西，看看它到底坏在哪儿。",scale:["很不符合","不太符合","一般","比较符合","很符合"],type:"qingxing"},
-  {q:"一个人怎么谈起以前喜欢过的人，会影响我对这个人的印象。",scale:["很不符合","不太符合","一般","比较符合","很符合"],type:"zhongli"}
+  {q:"收到一份没署名的小东西，你第一反应？",opts:[
+    {text:"猜是谁送的，还挺有意思",type:"dianbo"},
+    {text:"先别高兴太早，会不会会错意",type:"qingxing"},
+    {text:"不声张，自己偷偷乐一下",type:"shenhai"},
+    {text:"好开心，恨不得马上找人显摆",type:"yilai"}
+  ]},
+  {q:"对方心情很差，你更会怎么陪？",opts:[
+    {text:"不讲大道理，就在旁边待着",type:"shenhai"},
+    {text:"帮Ta把烦心事一件件拆开",type:"qingxing"},
+    {text:"想辙逗Ta笑，先把气氛缓过来",type:"qingfu"},
+    {text:"抱一下，让Ta靠会儿",type:"shouhu"}
+  ]},
+  {q:"恋爱里，哪种「踏实」最戳你？",opts:[
+    {text:"说过的话，一件件都算数",type:"zhongli"},
+    {text:"再晚也会回我一句",type:"yilai"},
+    {text:"不盯我，也不会忽然没影",type:"fuli"},
+    {text:"我闹情绪时，Ta不跟着炸",type:"yueguang"}
+  ]},
+  {q:"俩人对一件事看法拧着，你更想？",opts:[
+    {text:"把各自道理摆出来掰扯明白",type:"qingxing"},
+    {text:"各留各的吧，不非要分个对错",type:"yueguang"},
+    {text:"你倒是说说，到底咋想的",type:"dilei"},
+    {text:"争着争着，反倒聊出点新意思",type:"dianbo"}
+  ]},
+  {q:"心里有事，你更想先跟谁说？",opts:[
+    {text:"嘴最严、绝不外传的那个",type:"shenhai"},
+    {text:"总能给我出主意的那个",type:"qingxing"},
+    {text:"随时找得到、从不嫌我烦的那个",type:"yilai"},
+    {text:"陪我一块疯、不把事当事儿的那个",type:"qingfu"}
+  ]},
+  {q:"一起看电影，你更在意的是？",opts:[
+    {text:"散场能一路聊回家",type:"dianbo"},
+    {text:"旁边这个人靠得近不近",type:"yilai"},
+    {text:"片子本身到底值不值票价",type:"qingxing"},
+    {text:"Ta有没有被哪个镜头戳到",type:"yujiao"}
+  ]},
+  {q:"对方干了件让你有点小委屈的事，你多半？",opts:[
+    {text:"不提，自己先消化一下",type:"shenhai"},
+    {text:"嘴上说没事，等Ta自己察觉",type:"aochen"},
+    {text:"当时就讲出来，不攒着",type:"dilei"},
+    {text:"越想越难受，眼眶一下就热了",type:"yujiao"}
+  ]},
+  {q:"说到「我们」，让你最安心的是？",opts:[
+    {text:"说好要一起的事，都在一件件办",type:"zhongli"},
+    {text:"谁也没绑住谁，却总还愿意靠近",type:"fuli"},
+    {text:"遇上事，Ta从没往后缩过",type:"shouhu"},
+    {text:"不用天天黏着，也一直没断过",type:"yueguang"}
+  ]}
 ];
-
-/* ============================================================
-   计分
-============================================================ */
